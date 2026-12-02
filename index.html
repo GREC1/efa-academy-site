@@ -928,6 +928,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .hero h1::after{content:"✦"; display:inline-block; margin-left:.25em; font-size:.4em; vertical-align:top; color:var(--gold-light); animation:uxTw 3.8s ease-in-out infinite; filter:drop-shadow(0 0 6px rgba(233,210,140,.9));}
 @media (prefers-reduced-motion:reduce){.ux-spark{display:none;} .hero h1::after{animation:none; opacity:1;}}
 </style>
+<style id="ux-consent">
+.ck-bar{position:fixed; left:50%; bottom:20px; transform:translate(-50%,30px); width:min(760px,calc(100% - 28px)); z-index:180; background:#0A1B33; color:#fff; border:1px solid rgba(201,162,75,.45); border-radius:18px; padding:18px 20px; box-shadow:0 24px 60px -16px rgba(0,0,0,.6); display:none; opacity:0; transition:opacity .4s, transform .4s;}
+.ck-bar.show{display:block;} .ck-bar.in{opacity:1; transform:translate(-50%,0);}
+.ck-bar h3{font-size:15px; margin:0 0 6px; color:var(--gold-light);}
+.ck-bar p{font-size:13.5px; line-height:1.55; margin:0; color:rgba(255,255,255,.82);}
+.ck-bar p a{color:var(--gold-light); text-decoration:underline;}
+.ck-act{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; justify-content:flex-end;}
+.ck-act button{font:inherit; font-weight:700; font-size:13.5px; padding:11px 22px; border-radius:999px; cursor:pointer; border:1.5px solid rgba(255,255,255,.4); background:transparent; color:#fff;}
+.ck-act button:hover{background:rgba(255,255,255,.1);}
+.ck-act .ck-ok{background:linear-gradient(180deg,var(--gold-light),var(--gold)); color:#0A1B33; border-color:transparent;}
+.ck-link{background:none; border:0; padding:0; font:inherit; color:inherit; text-decoration:underline; cursor:pointer;}
+@media (max-width:760px){.ck-bar{bottom:84px;} .ck-act button{flex:1;}}
+@media (prefers-reduced-motion:reduce){.ck-bar{transition:none;}}
+</style>
 </head>
 <body>
 
@@ -1500,14 +1514,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
         <ul>
           <li><a href="https://wa.me/22668787070" target="_blank" rel="noopener noreferrer">WhatsApp — +226 68 78 70 70</a></li>
           <li><a href="tel:+22676671382">+226 76 67 13 82</a></li>
-          <li><a href="mailto:efa.burkina@gmail.com">efa.burkina@gmail.com</a></li>
+          <li><a class="em" data-u="efa.burkina" data-d="gmail.com">efa.burkina [at] gmail.com</a></li>
           <li><a href="#">Ouagadougou, Burkina Faso</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 EFA — Éducation Financière &amp; Leadership Academy. Tous droits réservés.</span>
-      <span><a href="confidentialite.html">Politique de confidentialité et mentions légales</a></span>
+      <span><a href="confidentialite.html">Politique de confidentialité et mentions légales</a> · <button type="button" class="ck-link" id="ckManage">Gérer mes cookies</button></span>
     </div>
   </div>
 </footer>
@@ -1914,7 +1928,29 @@ lb.addEventListener('click',close);document.addEventListener('keydown',function(
   });
 })();
 </script>
-<script id="vercel-analytics">window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script id="ux-consent-js">
+(function(){
+  var KEY='efa-consent', d=document;
+  function get(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+  function set(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+  /* Anti-spam : l'adresse e-mail n'apparaît jamais en clair dans le code (les robots de collecte ne la lisent pas) */
+  [].forEach.call(d.querySelectorAll('a.em'),function(a){var m=a.getAttribute('data-u')+'@'+a.getAttribute('data-d');a.href='mailto:'+m;a.textContent=m;});
+
+  function loadAnalytics(){
+    if(d.getElementById('vercel-analytics-s'))return;
+    window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
+    var s=d.createElement('script');s.id='vercel-analytics-s';s.defer=true;s.src='/_vercel/insights/script.js';d.head.appendChild(s);
+  }
+  var bar=d.createElement('div');bar.className='ck-bar';bar.id='ckBar';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Choix des cookies et de la mesure d’audience');
+  bar.innerHTML='<h3>Votre vie privée compte</h3><p>Ce site ne dépose aucun cookie publicitaire. Avec votre accord, nous mesurons l’audience de façon anonyme pour améliorer le site. Vous pouvez changer d’avis à tout moment. <a href="confidentialite.html#cookies">En savoir plus</a></p><div class="ck-act"><button type="button" class="ck-no">Refuser</button><button type="button" class="ck-ok">Accepter</button></div>';
+  d.body.appendChild(bar);
+  function show(){bar.classList.add('show');requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add('in');});});}
+  function hide(){bar.classList.remove('in');setTimeout(function(){bar.classList.remove('show');},400);}
+  bar.querySelector('.ck-ok').addEventListener('click',function(){set('yes');loadAnalytics();hide();});
+  bar.querySelector('.ck-no').addEventListener('click',function(){set('no');hide();});
+  var c=get(); if(c==='yes')loadAnalytics(); else if(c!=='no')setTimeout(show,1200);
+  var m=d.getElementById('ckManage'); if(m)m.addEventListener('click',function(){show();});
+})();
+</script>
 </body>
 </html>

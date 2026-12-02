@@ -101,7 +101,7 @@
         <li><strong>Forme juridique et numéro d'immatriculation :</strong> <span class="todo">à compléter</span></li>
         <li><strong>Responsable de la publication :</strong> <span class="todo">à compléter (nom et fonction)</span></li>
         <li><strong>Adresse :</strong> Ouagadougou, Burkina Faso — <span class="todo">adresse complète à compléter</span></li>
-        <li><strong>E-mail :</strong> <a href="mailto:efa.burkina@gmail.com">efa.burkina@gmail.com</a></li>
+        <li><strong>E-mail :</strong> <a class="em" data-u="efa.burkina" data-d="gmail.com">efa.burkina [at] gmail.com</a></li>
         <li><strong>Téléphone :</strong> <a href="tel:+22676671382">+226 76 67 13 82</a> — <strong>WhatsApp :</strong> <a href="https://wa.me/22668787070" target="_blank" rel="noopener noreferrer">+226 68 78 70 70</a></li>
       </ul>
       <p>EFA est le responsable du traitement des données décrites dans cette page, au sens de la loi n°001-2021/AN du 30 mars 2021 portant protection des personnes à l'égard du traitement des données à caractère personnel.</p>
@@ -110,7 +110,7 @@
     <section id="site">
       <h2 class="s">2. Ce que collecte ce site</h2>
       <p>Le site <strong>ne collecte aucune donnée personnelle de lui-même</strong> : pas de compte, pas de formulaire interne, pas de cookie ni de publicité ciblée. Naviguer sur le site n'enregistre rien sur votre appareil.</p>
-      <p><strong>Mesure d'audience :</strong> nous utilisons <strong>Vercel Web Analytics</strong>, un outil de statistiques sans cookie, qui compte les visites, les pages vues et les pays ou types d'appareil de manière agrégée et anonyme. Il ne vous suit pas d'un site à l'autre et ne crée aucun profil individuel.</p>
+      <p><strong>Mesure d'audience :</strong> nous utilisons <strong>Vercel Web Analytics</strong>, un outil de statistiques sans cookie, activé <strong>uniquement si vous l'acceptez</strong> dans le bandeau (bouton « Gérer mes cookies » en bas de la page d'accueil pour changer d'avis). Il compte les visites, les pages vues et les pays ou types d'appareil de manière agrégée et anonyme. Il ne vous suit pas d'un site à l'autre et ne crée aucun profil individuel.</p>
       <p>Comme tout site web, notre hébergeur reçoit techniquement votre adresse IP et des informations de connexion pour afficher les pages (voir « Hébergement »).</p>
     </section>
 
@@ -171,7 +171,7 @@
         <li>demander leur <strong>suppression</strong> ;</li>
         <li>vous <strong>opposer</strong> à leur utilisation ou <strong>retirer votre consentement</strong>.</li>
       </ul>
-      <div class="note">Pour exercer ces droits, écrivez-nous à <a href="mailto:efa.burkina@gmail.com">efa.burkina@gmail.com</a> en précisant le nom de l'enfant et l'événement concerné. Nous vous répondons dans les meilleurs délais.</div>
+      <div class="note">Pour exercer ces droits, écrivez-nous à <a class="em" data-u="efa.burkina" data-d="gmail.com">efa.burkina [at] gmail.com</a> en précisant le nom de l'enfant et l'événement concerné. Nous vous répondons dans les meilleurs délais.</div>
       <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la <strong>Commission de l'informatique et des libertés (CIL)</strong>, autorité burkinabè de protection des données à caractère personnel.</p>
     </section>
 
@@ -182,7 +182,7 @@
 
     <section id="cookies">
       <h2 class="s">10. Cookies, polices et liens externes</h2>
-      <p><strong>Cookies :</strong> ce site n'en dépose aucun, y compris pour la mesure d'audience.</p>
+      <p><strong>Cookies :</strong> ce site n'en dépose aucun, y compris pour la mesure d'audience. Votre choix (accepter ou refuser) est mémorisé uniquement dans votre navigateur, sans cookie, et n'est transmis à personne.</p>
       <p><strong>Polices de caractères :</strong> le site charge ses polices depuis Google Fonts ; à cette occasion, votre navigateur communique son adresse IP à Google.</p>
       <p><strong>Liens externes :</strong> le site contient des liens vers WhatsApp, Google Forms et Mychariow. Leur contenu et leurs pratiques de confidentialité ne relèvent pas de notre responsabilité.</p>
     </section>
@@ -207,5 +207,6 @@
 <footer class="bottom">
   © 2026 EFA — Éducation Financière &amp; Leadership Academy. Tous droits réservés. · <a href="index.html">Retour à l'accueil</a>
 </footer>
+<script>[].forEach.call(document.querySelectorAll("a.em"),function(a){var m=a.getAttribute("data-u")+"@"+a.getAttribute("data-d");a.href="mailto:"+m;a.textContent=m;});</script>
 </body>
 </html>
