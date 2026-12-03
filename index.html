@@ -1943,19 +1943,54 @@ lb.addEventListener('click',close);document.addEventListener('keydown',function(
   [].forEach.call(d.querySelectorAll('a.em'),function(a){var m=a.getAttribute('data-u')+'@'+a.getAttribute('data-d');a.href='mailto:'+m;a.textContent=m;});
 
   function loadAnalytics(){
+    d.dispatchEvent(new Event('efa:consent'));
     if(d.getElementById('vercel-analytics-s'))return;
     window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
     var s=d.createElement('script');s.id='vercel-analytics-s';s.defer=true;s.src='/_vercel/insights/script.js';d.head.appendChild(s);
   }
   var bar=d.createElement('div');bar.className='ck-bar';bar.id='ckBar';bar.setAttribute('role','dialog');bar.setAttribute('aria-label','Choix des cookies et de la mesure d’audience');
-  bar.innerHTML='<h3>Votre vie privée compte</h3><p>Ce site ne dépose aucun cookie publicitaire. Avec votre accord, nous mesurons l’audience de façon anonyme pour améliorer le site. Vous pouvez changer d’avis à tout moment. <a href="confidentialite.html#cookies">En savoir plus</a></p><div class="ck-act"><button type="button" class="ck-no">Refuser</button><button type="button" class="ck-ok">Accepter</button></div>';
+  bar.innerHTML='<h3>Votre vie privée compte</h3><p>Ce site ne dépose aucun cookie publicitaire. Avec votre accord, nous mesurons l’audience de façon anonyme et, le cas échéant, l’efficacité de nos publicités (Meta). Vous pouvez changer d’avis à tout moment. <a href="confidentialite.html#cookies">En savoir plus</a></p><div class="ck-act"><button type="button" class="ck-no">Refuser</button><button type="button" class="ck-ok">Accepter</button></div>';
   d.body.appendChild(bar);
   function show(){bar.classList.add('show');requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add('in');});});}
   function hide(){bar.classList.remove('in');setTimeout(function(){bar.classList.remove('show');},400);}
   bar.querySelector('.ck-ok').addEventListener('click',function(){set('yes');loadAnalytics();hide();});
-  bar.querySelector('.ck-no').addEventListener('click',function(){set('no');hide();});
+  bar.querySelector('.ck-no').addEventListener('click',function(){var was=get();set('no');hide();if(was==='yes')setTimeout(function(){location.reload();},450);});
   var c=get(); if(c==='yes')loadAnalytics(); else if(c!=='no')setTimeout(show,1200);
   var m=d.getElementById('ckManage'); if(m)m.addEventListener('click',function(){show();});
+})();
+</script>
+<script id="fb-pixel-js">
+/* Pixel Meta + API de conversion — INACTIFS tant que PIXEL_ID est vide, et uniquement après acceptation dans le bandeau. */
+(function () {
+  var PIXEL_ID = ''; // ← collez ici l'identifiant du Pixel (chiffres uniquement), par exemple '123456789012345'
+  if (!/^\d{8,20}$/.test(PIXEL_ID)) return;
+  var d = document, started = false;
+  function consent() { try { return localStorage.getItem('efa-consent') === 'yes'; } catch (e) { return false; } }
+  function cookie(n) { var m = d.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : undefined; }
+  function wipe() { ['_fbp', '_fbc'].forEach(function (n) { d.cookie = n + '=; Max-Age=0; path=/'; }); }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+  function track(name) {
+    var id = uid();
+    if (window.fbq) fbq('track', name, {}, { eventID: id });
+    try { fetch('/api/capi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({ event_name: name, event_id: id, event_source_url: location.href, fbp: cookie('_fbp'), fbc: cookie('_fbc') }) }); } catch (e) {}
+  }
+  function start() {
+    if (started) return; started = true;
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, d, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID);
+    track('PageView');
+    d.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+      var h = a.href;
+      if (/mychariow\.shop/.test(h)) track('InitiateCheckout');
+      else if (/forms\.gle|docs\.google\.com\/forms|wa\.me|chat\.whatsapp\.com/.test(h)) track('Lead');
+    });
+  }
+  if (consent()) start(); else wipe();
+  d.addEventListener('efa:consent', function () { if (consent()) start(); });
 })();
 </script>
 </body>
