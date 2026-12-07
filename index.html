@@ -993,6 +993,26 @@ header,.site-header,.nav{box-shadow:0 1px 0 rgba(201,162,75,.35),0 10px 30px -18
 @media (max-width:760px){.hero > .ux-spark::after{width:900px; height:900px; margin:-450px 0 0 -450px; left:60%;} .ux-spot{display:none;}}
 @media (prefers-reduced-motion:reduce){.ux-spark::before,.ux-beam::after,.hero > .ux-spark::after,.trophees .section-head h2,.guide-video .section-head h2,.club h2,.cta h2,.marketplace h2{animation:none;} .ux-spot{display:none;}}
 </style>
+<style id="ux-holo">
+/* ===== Alternance : fond habituel du site ↔ lumière holographique rose-lavande ===== */
+.holo{position:relative; isolation:isolate; background-color:#f6ecfb;}
+.holo-bg{position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;}
+.holo-bg::before{content:""; position:absolute; inset:-18%; background:url(images/holo.jpg) center/cover no-repeat; animation:holoDrift 26s ease-in-out infinite alternate; animation-play-state:paused; will-change:transform;}
+.holo.live .holo-bg::before{animation-play-state:running;}
+.holo-bg::after{content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.12) 45%,rgba(255,255,255,.30) 100%),
+             radial-gradient(60% 50% at 85% 10%,rgba(255,226,170,.38),transparent 70%);}
+@keyframes holoDrift{0%{transform:translate3d(-3%,-2%,0) scale(1.04) rotate(-.6deg); filter:hue-rotate(-14deg) saturate(1.05);}
+  50%{transform:translate3d(2%,1.5%,0) scale(1.12) rotate(.4deg); filter:hue-rotate(6deg) saturate(1.2);}
+  100%{transform:translate3d(3%,-1%,0) scale(1.06) rotate(.8deg); filter:hue-rotate(18deg) saturate(1.1);}}
+/* liseré irisé en haut de chaque section holographique */
+.holo::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; z-index:2; pointer-events:none; background:linear-gradient(90deg,#f6b3ff,#b9a7ff,#ffd6ec,#e9d28c,#f6b3ff); background-size:200% 100%; animation:holoLine 9s linear infinite;}
+@keyframes holoLine{to{background-position:200% 0;}}
+/* cartes en verre dépoli sur fond holographique : plus de profondeur, texte toujours lisible */
+.holo .testi-card,.holo .logo-chip,.holo .expertise-card,.holo .tour-row{background-color:rgba(255,255,255,.72); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
+.holo .eyebrow{color:#7a5a12;}
+@media (prefers-reduced-motion:reduce){.holo-bg::before,.holo::before{animation:none;}}
+</style>
 </head>
 <body>
 
@@ -2100,6 +2120,21 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(!e[0
       if(!raf)raf=requestAnimationFrame(function(){raf=0;spot.style.setProperty('--mx',px+'px');spot.style.setProperty('--my',py+'px');spot.classList.add('on');});});
     sec.addEventListener('pointerleave',function(){spot.classList.remove('on');});
   });
+})();
+</script>
+<script id="ux-holo-js">
+(function(){
+  /* une section claire sur deux prend la lumière holographique ; les autres gardent le fond du site */
+  var holo=['hiw','tournee','expertises','siege','partners'];
+  var secs=[].filter.call(document.querySelectorAll('section'),function(s){return holo.some(function(c){return s.classList.contains(c);});});
+  secs.forEach(function(sec){
+    sec.classList.add('holo');
+    var bg=document.createElement('div');bg.className='holo-bg';bg.setAttribute('aria-hidden','true');sec.insertBefore(bg,sec.firstChild);
+  });
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('live',e.isIntersecting);});},{rootMargin:'120px'});
+    secs.forEach(function(s){io.observe(s);});
+  } else secs.forEach(function(s){s.classList.add('live');});
 })();
 </script>
 </body>
