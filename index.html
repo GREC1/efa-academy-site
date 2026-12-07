@@ -1159,6 +1159,19 @@ footer.site ul li{font-size:14.5px; color:rgba(255,255,255,.7);}
 @media (max-width:480px){.pq-two,.pq-doms{grid-template-columns:1fr;} .pq .tro-cta .btn{width:100%; justify-content:center;}}
 @media (prefers-reduced-motion:reduce){.pq-vid::before{animation:none;}}
 </style>
+<style id="ux-guide-v">
+.gv-layout{display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:56px; align-items:center; max-width:960px; margin:0 auto;}
+.gv-layout .gv-steps{grid-template-columns:1fr; margin:0; max-width:none; gap:16px;}
+.gv-layout .gv-steps li{padding:18px 20px; font-size:16.5px;}
+.gv-layout .gv-steps b{width:38px; height:38px; font-size:16px;}
+.gv-layout .gv-stage{max-width:340px; width:100%; justify-self:center; margin:0;}
+.gv-layout .gv-frame{border-radius:30px; padding:8px;}
+.gv-layout .gv-frame video{aspect-ratio:9/16; border-radius:23px; object-fit:cover;}
+.gv-layout .gv-play{width:84px; height:84px; font-size:30px;}
+.guide-video .tro-cta{margin-top:44px;}
+@media (max-width:860px){.gv-layout{grid-template-columns:1fr; gap:34px;} .gv-layout .gv-stage{order:-1;} .gv-layout .gv-steps{grid-template-columns:1fr 1fr; gap:12px;} .gv-layout .gv-steps li{padding:13px 14px; font-size:14px;}}
+@media (max-width:480px){.gv-layout .gv-steps{grid-template-columns:1fr;}}
+</style>
 </head>
 <body>
 
@@ -1481,21 +1494,23 @@ footer.site ul li{font-size:14.5px; color:rgba(255,255,255,.7);}
       <h2>Comment inscrire son enfant au Grand Rendez-Vous Éducatif KAMARIA</h2>
       <p>Une minute pour tout comprendre : ouvrir le site, choisir votre région, remplir le formulaire et régler les frais.</p>
     </div>
-    <div class="gv-stage">
-      <div class="gv-frame">
-        <video id="gvVideo" controls preload="none" playsinline poster="videos/kamaria-comment-inscrire-poster.jpg" width="1920" height="1080" aria-label="Vidéo : comment inscrire son enfant au Grand Rendez-Vous Éducatif KAMARIA">
-          <source src="videos/kamaria-comment-inscrire.mp4" type="video/mp4">
-          Votre navigateur ne peut pas lire cette vidéo. <a href="videos/kamaria-comment-inscrire.mp4">Télécharger la vidéo</a>.
-        </video>
-        <button type="button" class="gv-play" id="gvPlay" aria-label="Lancer la vidéo"><span aria-hidden="true">▶</span></button>
-      </div>
-    </div>
+    <div class="gv-layout">
     <ol class="gv-steps">
       <li><b>1</b><span>Ouvrez le site EFA</span></li>
       <li><b>2</b><span>Bloc Rendez-Vous KAMARIA</span></li>
       <li><b>3</b><span>Choisissez votre région</span></li>
       <li><b>4</b><span>Formulaire et paiement</span></li>
     </ol>
+    <div class="gv-stage">
+      <div class="gv-frame">
+        <video id="gvVideo" controls preload="none" playsinline poster="videos/kamaria-comment-inscrire-poster.jpg" width="720" height="1280" aria-label="Vidéo : comment inscrire son enfant au Grand Rendez-Vous Éducatif KAMARIA">
+          <source src="videos/kamaria-comment-inscrire.mp4" type="video/mp4">
+          Votre navigateur ne peut pas lire cette vidéo. <a href="videos/kamaria-comment-inscrire.mp4">Télécharger la vidéo</a>.
+        </video>
+        <button type="button" class="gv-play" id="gvPlay" aria-label="Lancer la vidéo"><span aria-hidden="true">▶</span></button>
+      </div>
+    </div>
+    </div>
     <div class="tro-cta">
       <a href="#kamaria" class="btn btn-gold">Je m'inscris maintenant</a>
       <a href="https://wa.me/22654879147?text=Bonjour%2C%20j%E2%80%99ai%20une%20question%20sur%20l%E2%80%99inscription%20au%20concours%20KAMARIA." target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Une question ? WhatsApp</a>
