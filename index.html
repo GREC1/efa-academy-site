@@ -1118,6 +1118,21 @@ footer.site ul li{font-size:14.5px; color:rgba(255,255,255,.7);}
 @media (max-width:980px){.vq-wrap{grid-template-columns:1fr 1fr; gap:14px;} .vq-center{grid-column:1/-1; order:-1; margin-bottom:26px;} .vq{height:460px;} .mq-set img{height:240px;} .mq{margin-bottom:46px;} .vq-center .tro-cta .btn{width:100%; justify-content:center;}}
 @media (prefers-reduced-motion:reduce){.mq-track,.vq-track{animation:none !important;} .mq{overflow-x:auto;} .vq{overflow-y:auto;}}
 </style>
+<style id="ux-topgallery">
+/* colonnes verticales sur les bords de l'accueil (grands écrans) */
+.hq{position:absolute; top:104px; bottom:24px; width:132px; overflow:hidden; z-index:1; opacity:.8; pointer-events:none; -webkit-mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent); mask:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);}
+.hq-l{left:max(10px,calc((100vw - 1136px) / 2 - 150px));} .hq-r{right:max(10px,calc((100vw - 1136px) / 2 - 150px));}
+.hq-track{display:flex; flex-direction:column; animation:vtY 60s linear infinite;}
+.hq .vq-tile{border-width:1.5px; border-radius:14px;}
+.hero.paused .hq-track,.topband.paused .mq-track{animation-play-state:paused;}
+@media (max-width:1380px){.hq{display:none;}}
+/* ruban sous l'accueil : défile de gauche à droite */
+.topband{background:linear-gradient(180deg,#2b2380 0%,#141f5c 55%,#0f1b4a 100%); padding:30px 0; position:relative; overflow:hidden; border-block:1px solid rgba(233,210,140,.35);}
+.topband .mq{margin:0;} .topband .mq-set img{height:210px;}
+.mq-rev .mq-track{animation-direction:reverse; animation-duration:62s;}
+@media (max-width:980px){.topband{padding:20px 0;} .topband .mq-set img{height:150px;}}
+@media (prefers-reduced-motion:reduce){.hq-track{animation:none !important;} .hq{display:none;}}
+</style>
 </head>
 <body>
 
@@ -1172,6 +1187,7 @@ footer.site ul li{font-size:14.5px; color:rgba(255,255,255,.7);}
 </header>
 
 <section class="hero" id="accueil">
+<div class="hq hq-l" aria-hidden="false" role="group" aria-label="Galerie verticale"><div class="hq-track" style="animation-duration:58s;animation-delay:-10s"><div class="vq-set"><figure class="vq-tile" style="aspect-ratio:4/5"><img src="images/defile/v-enfant.webp" width="425" height="540" loading="lazy" decoding="async" alt="Enfant souriant qui regarde vers l’avenir" style="object-position:center"></figure><figure class="vq-tile" style="aspect-ratio:16/10"><img src="images/defile/v-monument.webp" width="420" height="220" loading="lazy" decoding="async" alt="Monument de Ouagadougou au coucher du soleil" style="object-position:center"></figure><figure class="vq-tile" style="aspect-ratio:3/4"><img src="images/defile/v-mere.webp" width="256" height="620" loading="lazy" decoding="async" alt="Une mère tenant son fils par l’épaule" style="object-position:center 20%"></figure></div><div class="vq-set" aria-hidden="true"><figure class="vq-tile" style="aspect-ratio:4/5" aria-hidden="true"><img src="images/defile/v-enfant.webp" width="425" height="540" loading="lazy" decoding="async" alt="" style="object-position:center"></figure><figure class="vq-tile" style="aspect-ratio:16/10" aria-hidden="true"><img src="images/defile/v-monument.webp" width="420" height="220" loading="lazy" decoding="async" alt="" style="object-position:center"></figure><figure class="vq-tile" style="aspect-ratio:3/4" aria-hidden="true"><img src="images/defile/v-mere.webp" width="256" height="620" loading="lazy" decoding="async" alt="" style="object-position:center 20%"></figure></div></div></div><div class="hq hq-r" aria-hidden="false" role="group" aria-label="Galerie verticale"><div class="hq-track" style="animation-duration:66s;animation-delay:-30s"><div class="vq-set"><figure class="vq-tile" style="aspect-ratio:3/4"><img src="images/defile/v-famille.webp" width="446" height="690" loading="lazy" decoding="async" alt="Parents et enfant regardant ensemble vers l’avenir" style="object-position:center"></figure><figure class="vq-tile" style="aspect-ratio:1/1"><img src="images/defile/v-garcon.webp" width="360" height="350" loading="lazy" decoding="async" alt="Un garçon, sac au dos, confiant dans son avenir" style="object-position:center"></figure><figure class="vq-tile" style="aspect-ratio:3/4"><img src="images/defile/v-ecoliers.webp" width="256" height="810" loading="lazy" decoding="async" alt="Enfants qui apprennent, lisent et prennent la parole" style="object-position:center 30%"></figure></div><div class="vq-set" aria-hidden="true"><figure class="vq-tile" style="aspect-ratio:3/4" aria-hidden="true"><img src="images/defile/v-famille.webp" width="446" height="690" loading="lazy" decoding="async" alt="" style="object-position:center"></figure><figure class="vq-tile" style="aspect-ratio:1/1" aria-hidden="true"><img src="images/defile/v-garcon.webp" width="360" height="350" loading="lazy" decoding="async" alt="" style="object-position:center"></figure><figure class="vq-tile" style="aspect-ratio:3/4" aria-hidden="true"><img src="images/defile/v-ecoliers.webp" width="256" height="810" loading="lazy" decoding="async" alt="" style="object-position:center 30%"></figure></div></div></div>
   <div class="wrap hero-grid">
     <div>
       <a class="hero-promo" href="#kamaria"><span class="pulse" aria-hidden="true"></span>Grand Rendez-vous Éducatif KAMARIA — inscriptions ouvertes <span class="arr" aria-hidden="true">→</span></a>
@@ -1209,6 +1225,12 @@ footer.site ul li{font-size:14.5px; color:rgba(255,255,255,.7);}
     </div>
   </div>
   <div class="scroll-cue"><span>Explorer</span><span class="line"></span></div>
+</section>
+
+<section class="topband" id="ruban">
+  <div class="mq mq-rev" role="group" aria-label="Galerie défilante : visages EFA">
+    <div class="mq-track"><div class="mq-set"><img src="images/defile/h-femme.webp" width="423" height="531" loading="lazy" decoding="async" alt="Femme au regard confiant devant une ville africaine au soleil levant"><img src="images/defile/h-equipe.webp" width="690" height="643" loading="lazy" decoding="async" alt="Jeunes et adultes qui regardent ensemble vers l’avenir"><img src="images/defile/h-afrique.webp" width="505" height="460" loading="lazy" decoding="async" alt="Carte de l’Afrique éclairée par le soleil levant sur une ville moderne"></div><div class="mq-set" aria-hidden="true"><img src="images/defile/h-femme.webp" width="423" height="531" loading="lazy" decoding="async" alt=""><img src="images/defile/h-equipe.webp" width="690" height="643" loading="lazy" decoding="async" alt=""><img src="images/defile/h-afrique.webp" width="505" height="460" loading="lazy" decoding="async" alt=""></div><div class="mq-set" aria-hidden="true"><img src="images/defile/h-femme.webp" width="423" height="531" loading="lazy" decoding="async" alt=""><img src="images/defile/h-equipe.webp" width="690" height="643" loading="lazy" decoding="async" alt=""><img src="images/defile/h-afrique.webp" width="505" height="460" loading="lazy" decoding="async" alt=""></div><div class="mq-set" aria-hidden="true"><img src="images/defile/h-femme.webp" width="423" height="531" loading="lazy" decoding="async" alt=""><img src="images/defile/h-equipe.webp" width="690" height="643" loading="lazy" decoding="async" alt=""><img src="images/defile/h-afrique.webp" width="505" height="460" loading="lazy" decoding="async" alt=""></div></div>
+  </div>
 </section>
 
 <section class="hiw">
@@ -2153,7 +2175,7 @@ lb.addEventListener('click',close);document.addEventListener('keydown',function(
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var mob=innerWidth<700, seed=7;
   function r(){seed=(seed*16807)%2147483647;return seed/2147483647;}
-  var dark=['hero','trophees','club','cta','marketplace','expertises','guide-video','vitrine','footer'];
+  var dark=['hero','trophees','club','cta','marketplace','expertises','guide-video','vitrine','topband','footer'];
   [].forEach.call(document.querySelectorAll('section, footer'),function(sec){
     var isDark=dark.some(function(c){return sec.classList.contains(c)||sec.tagName.toLowerCase()===c;});
     var cs=getComputedStyle(sec); if(cs.position==='static')sec.style.position='relative';
@@ -2237,7 +2259,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(!e[0
 <script id="ux-light-js">
 (function(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var dark=['hero','trophees','club','cta','marketplace','expertises','guide-video','vitrine'];
+  var dark=['hero','trophees','club','cta','marketplace','expertises','guide-video','vitrine','topband'];
   var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
   [].forEach.call(document.querySelectorAll('section'),function(sec){
     if(!dark.some(function(c){return sec.classList.contains(c);}))return;
@@ -2280,6 +2302,11 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(!e[0
 <script id="vitrine-js">
 (function(){var s=document.getElementById('en-images');if(!s||!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(e){s.classList.toggle('paused',!e[0].isIntersecting);},{rootMargin:'100px'}).observe(s);})();
+</script>
+<script id="topgallery-js">
+(function(){if(!('IntersectionObserver' in window))return;
+[['.hero'],['#ruban']].forEach(function(a){var el=document.querySelector(a[0]);if(!el)return;
+new IntersectionObserver(function(e){el.classList.toggle('paused',!e[0].isIntersecting);},{rootMargin:'100px'}).observe(el);});})();
 </script>
 </body>
 </html>
