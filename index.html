@@ -1039,6 +1039,56 @@ header{border-image:linear-gradient(90deg,rgba(201,162,75,.0),rgba(233,210,140,.
 @media (max-width:760px){.ux-spark .au{width:max(190vw,900px); margin:calc(max(190vw,900px) / -2) 0 0 calc(max(190vw,900px) / -2);} .hero > .ux-spark .au{left:60%;}}
 @media (prefers-reduced-motion:reduce){.ux-spark .au,.gv-frame,.tro-card{animation:none;}}
 </style>
+<style id="ux-harmony">
+/* ===== Harmonie « nuit améthyste » : bleu nuit + indigo/violet + rose-lavande + or ===== */
+:root{--violet:#5e47de; --indigo:#4b39b2; --indigo-deep:#2b2380; --lav:#c7b3f7; --rose:#f3b7f0;}
+.hero{background:
+  radial-gradient(ellipse 900px 520px at 82% 14%,rgba(201,162,75,.20),transparent 60%),
+  radial-gradient(ellipse 900px 640px at 4% 108%,rgba(94,71,222,.60),transparent 66%),
+  radial-gradient(ellipse 700px 500px at 100% 100%,rgba(75,57,178,.55),transparent 70%),
+  linear-gradient(160deg,#0A1B33 0%,#131f5a 50%,#2b2380 100%);}
+.guide-video{background:radial-gradient(120% 95% at 50% 0%,#3d31a6 0%,#1b2468 40%,#0A1B33 80%);}
+.trophees{background:
+  radial-gradient(ellipse 800px 520px at 100% 0%,rgba(94,71,222,.5),transparent 68%),
+  radial-gradient(ellipse 700px 500px at 0% 100%,rgba(201,162,75,.14),transparent 65%),
+  linear-gradient(165deg,#0A1B33 0%,#141f5c 58%,#2b2380 100%);}
+.marketplace{background:linear-gradient(200deg,#0A1B33 0%,#151f66 58%,#3a2d9a 100%);}
+.cta{background:radial-gradient(ellipse 600px 380px at 85% 0%,rgba(94,71,222,.65),transparent 70%),linear-gradient(135deg,#0A1B33,#1a2468 60%,#3a2d9a);}
+footer.site{background:linear-gradient(180deg,#0A1B33 0%,#101a52 55%,#241c6e 100%);}
+header.scrolled{background:linear-gradient(90deg,rgba(10,27,51,.94),rgba(27,36,104,.94));}
+/* aurore : le violet de la palette rejoint les pastels */
+.ux-spark:not(.light-spark) .au{background:
+  radial-gradient(circle at 24% 28%,rgba(94,71,222,.95),transparent 38%),
+  radial-gradient(circle at 76% 24%,rgba(236,185,238,.9),transparent 36%),
+  radial-gradient(circle at 72% 76%,rgba(120,100,240,.95),transparent 38%),
+  radial-gradient(circle at 26% 78%,rgba(205,184,250,.9),transparent 34%); opacity:.34;}
+.hero > .ux-spark .au{opacity:.40;}
+.ux-spark.light-spark .au{background:
+  radial-gradient(circle at 24% 28%,rgba(236,185,238,.95),transparent 36%),
+  radial-gradient(circle at 76% 24%,rgba(205,184,250,.95),transparent 38%),
+  radial-gradient(circle at 72% 76%,rgba(150,135,240,.75),transparent 36%),
+  radial-gradient(circle at 26% 78%,rgba(247,210,240,.9),transparent 34%);}
+/* bordures irisées : l'or rejoint le violet */
+.gv-frame,.tro-card{background:conic-gradient(from var(--ang),#E9D28C,#f3b7f0,#5e47de,#c7b3f7,#E9D28C,#C9A24B,#E9D28C) !important;}
+/* éléments d'interface */
+#uxProgress{background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--rose),var(--violet));}
+#uxDots a{background:var(--indigo-deep); border-color:var(--gold-light);}
+.btn-ghost,.hero .btn-outline{border-color:rgba(199,179,247,.55);}
+.btn-ghost:hover{background:rgba(199,179,247,.14);}
+.ck-bar{background:linear-gradient(135deg,#0A1B33,#1b2468 70%,#2b2380); border-color:rgba(199,179,247,.5);}
+.hero-promo{border-color:rgba(199,179,247,.55);}
+.gv-steps li{background:rgba(94,71,222,.22); border-color:rgba(199,179,247,.38);}
+.eyebrow-flow{--c:var(--lav);}
+/* sections claires : éclats violets très doux pour lier l'ensemble */
+.mission,.club,.gallery,.partners{background:linear-gradient(180deg,#ffffff 0%,#faf8ff 100%);}
+.tournee,.expertises,.hiw,.testi,.siege{background:linear-gradient(180deg,#F7F4EC 0%,#f3effa 100%);}
+.testi-card,.siege-pillar,.mission-quote{box-shadow:0 18px 40px -26px rgba(75,57,178,.45);}
+.testi-card:hover,.club-card:hover{box-shadow:0 26px 60px -24px rgba(94,71,222,.55);}
+.btn-gold:hover{box-shadow:0 0 0 4px rgba(199,179,247,.35),0 14px 36px -8px rgba(201,162,75,.8);}
+::selection{background:rgba(94,71,222,.35); color:#fff;}
+footer.site ul li{font-size:14.5px; color:rgba(255,255,255,.7);}
+@media (prefers-reduced-motion:reduce){}
+</style>
 </head>
 <body>
 
