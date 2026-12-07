@@ -1013,6 +1013,32 @@ header,.site-header,.nav{box-shadow:0 1px 0 rgba(201,162,75,.35),0 10px 30px -18
 .holo .eyebrow{color:#7a5a12;}
 @media (prefers-reduced-motion:reduce){.holo-bg::before,.holo::before{animation:none;}}
 </style>
+<style id="ux-aurora">
+/* ===== Aurore irisée : marine + rose-lavande, en rotation douce ===== */
+@property --ang{syntax:"<angle>"; initial-value:0deg; inherits:false;}
+section,footer{isolation:isolate;}
+.ux-spark{z-index:-1;}
+.ux-spark .au{position:absolute; left:50%; top:50%; width:max(130vw,1300px); aspect-ratio:1; margin:calc(max(130vw,1300px) / -2) 0 0 calc(max(130vw,1300px) / -2);
+  background:
+    radial-gradient(circle at 24% 28%,rgba(236,185,238,.95),transparent 36%),
+    radial-gradient(circle at 76% 24%,rgba(205,184,250,.95),transparent 38%),
+    radial-gradient(circle at 72% 76%,rgba(184,198,250,.9),transparent 36%),
+    radial-gradient(circle at 26% 78%,rgba(247,210,240,.9),transparent 34%);
+  opacity:.30; mix-blend-mode:screen; will-change:transform; animation:auSpin 70s linear infinite; animation-play-state:paused;}
+.ux-spark.run .au{animation-play-state:running;}
+.ux-spark.light-spark .au{mix-blend-mode:normal; opacity:.55; animation-duration:90s;}
+.hero > .ux-spark .au{opacity:.40; left:72%; animation-duration:60s;}
+@keyframes auSpin{to{transform:rotate(360deg);}}
+/* cadres précieux : bordure irisée qui tourne (or → rose → lavande) */
+.gv-frame,.tro-card{background:conic-gradient(from var(--ang),#E9D28C,#f3b7f0,#c7b3f7,#b7c4f8,#E9D28C,#C9A24B,#E9D28C) !important; animation:auBorder 9s linear infinite;}
+@keyframes auBorder{to{--ang:360deg;}}
+/* liseré irisé sous l'en-tête */
+header{border-image:linear-gradient(90deg,rgba(201,162,75,.0),rgba(233,210,140,.7),rgba(236,185,238,.8),rgba(199,179,247,.7),rgba(201,162,75,.0)) 1;}
+/* mot d'accent des titres : reflet doré-rosé */
+.hero h1 em{background-image:linear-gradient(100deg,var(--gold-light) 0%,#fff4cf 28%,#f6c9f2 46%,var(--gold-light) 62%,var(--gold) 100%) !important;}
+@media (max-width:760px){.ux-spark .au{width:max(190vw,900px); margin:calc(max(190vw,900px) / -2) 0 0 calc(max(190vw,900px) / -2);} .hero > .ux-spark .au{left:60%;}}
+@media (prefers-reduced-motion:reduce){.ux-spark .au,.gv-frame,.tro-card{animation:none;}}
+</style>
 </head>
 <body>
 
@@ -2135,6 +2161,16 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(!e[0
     var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('live',e.isIntersecting);});},{rootMargin:'120px'});
     secs.forEach(function(s){io.observe(s);});
   } else secs.forEach(function(s){s.classList.add('live');});
+})();
+</script>
+<script id="ux-aurora-js">
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var layers=document.querySelectorAll('.ux-spark');
+  [].forEach.call(layers,function(l){var a=document.createElement('b');a.className='au';a.setAttribute('aria-hidden','true');l.insertBefore(a,l.firstChild);});
+  if(reduce||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('run',e.isIntersecting);});},{rootMargin:'120px'});
+  [].forEach.call(layers,function(l){io.observe(l);});
 })();
 </script>
 </body>
